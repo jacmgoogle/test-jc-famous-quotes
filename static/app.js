@@ -2,7 +2,7 @@
   "use strict";
 
   const state = {
-    author: "",
+    query: "",
     category: "",
     currentQuote: null,
     matchingQuotes: [],
@@ -29,15 +29,17 @@
     emptyState: document.getElementById("empty-state"),
     resultsGrid: document.getElementById("results-grid"),
     totalBadge: document.getElementById("total-badge"),
+    themeToggle: document.getElementById("theme-toggle"),
+    themeToggleLabel: document.getElementById("theme-toggle-label"),
   };
 
   function hasActiveFilters() {
-    return Boolean(state.author.trim() || state.category.trim());
+    return Boolean(state.query.trim() || state.category.trim());
   }
 
   function buildFilterParams(extra = {}) {
     const params = new URLSearchParams();
-    if (state.author.trim()) params.set("author", state.author.trim());
+    if (state.query.trim()) params.set("q", state.query.trim());
     if (state.category.trim()) params.set("category", state.category.trim());
     Object.entries(extra).forEach(([key, value]) => {
       if (value !== null && value !== undefined && value !== "") {
@@ -88,7 +90,7 @@
     }
 
     const parts = [];
-    if (state.author.trim()) parts.push(`author "${state.author.trim()}"`);
+    if (state.query.trim()) parts.push(`search "${state.query.trim()}"`);
     if (state.category.trim()) parts.push(`category "${state.category.trim()}"`);
     const label = count === 1 ? "1 matching quote" : `${count} matching quotes`;
     els.filterStatus.textContent = `${label} for ${parts.join(" & ")}`;
@@ -309,7 +311,7 @@
   }
 
   function clearFilters() {
-    state.author = "";
+    state.query = "";
     state.category = "";
     els.authorInput.value = "";
     updateActiveChipStyles();
@@ -359,6 +361,33 @@
     document.body.removeChild(link);
   }
 
+  function applyTheme(theme) {
+    const isDark = theme === "dark";
+    document.documentElement.dataset.theme = isDark ? "dark" : "light";
+    if (els.themeToggle) {
+      els.themeToggle.setAttribute("aria-checked", String(isDark));
+    }
+    if (els.themeToggleLabel) {
+      els.themeToggleLabel.textContent = isDark ? "Dark mode" : "Light mode";
+    }
+  }
+
+  function initTheme() {
+    const current = document.documentElement.dataset.theme === "dark" ? "dark" : "light";
+    applyTheme(current);
+    if (els.themeToggle) {
+      els.themeToggle.addEventListener("click", () => {
+        const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+        applyTheme(next);
+        try {
+          localStorage.setItem("theme", next);
+        } catch (err) {
+          // Ignore storage errors in restricted browsing modes
+        }
+      });
+    }
+  }
+
   function bindEvents() {
     els.randomBtn.addEventListener("click", fetchRandomQuote);
     els.copyBtn.addEventListener("click", () =>
@@ -375,7 +404,7 @@
     els.authorInput.addEventListener("input", () => {
       clearTimeout(state.debounceTimer);
       state.debounceTimer = setTimeout(() => {
-        state.author = els.authorInput.value;
+        state.query = els.authorInput.value;
         applyFilters();
       }, 200);
     });
@@ -383,13 +412,14 @@
     els.authorInput.addEventListener("keydown", (event) => {
       if (event.key === "Enter") {
         clearTimeout(state.debounceTimer);
-        state.author = els.authorInput.value;
+        state.query = els.authorInput.value;
         applyFilters();
       }
     });
   }
 
   async function init() {
+    initTheme();
     bindEvents();
     try {
       const metaRes = await fetch("/api/meta");

@@ -36,6 +36,7 @@ def create_app(data_path: Path = DEFAULT_DATA_PATH) -> Flask:
     def api_random_quote():
         author = request.args.get("author", "")
         category = request.args.get("category", "")
+        query = request.args.get("q", "")
         exclude_raw = request.args.get("exclude_id", "").strip()
 
         exclude_id: int | None = None
@@ -50,6 +51,7 @@ def create_app(data_path: Path = DEFAULT_DATA_PATH) -> Flask:
             author=author,
             category=category,
             exclude_id=exclude_id,
+            query=query,
         )
         if quote is None:
             return jsonify({"error": "No matching quotes found."}), 404
@@ -59,14 +61,20 @@ def create_app(data_path: Path = DEFAULT_DATA_PATH) -> Flask:
     def api_quotes():
         author = request.args.get("author", "")
         category = request.args.get("category", "")
-        matches = filter_quotes(quotes, author=author, category=category)
+        query = request.args.get("q", "")
+        matches = filter_quotes(
+            quotes, author=author, category=category, query=query
+        )
         return jsonify({"count": len(matches), "quotes": matches})
 
     @app.get("/api/quotes/export.csv")
     def api_export_csv():
         author = request.args.get("author", "")
         category = request.args.get("category", "")
-        matches = filter_quotes(quotes, author=author, category=category)
+        query = request.args.get("q", "")
+        matches = filter_quotes(
+            quotes, author=author, category=category, query=query
+        )
 
         buffer = io.StringIO()
         writer = csv.writer(buffer)

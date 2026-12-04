@@ -43,6 +43,7 @@ def test_index_route_returns_html(client):
     assert "100 quotes" in html
     assert "Copy to Clipboard" in html
     assert "Export to CSV" in html
+    assert 'id="theme-toggle"' in html
     assert "/static/app.js" in html
     assert "/static/styles.css" in html
 
@@ -134,3 +135,25 @@ def test_export_csv_unfiltered_and_filtered(client):
     assert len(filtered_rows) >= 3  # header + at least 2 Einstein science quotes
     assert all("einstein" in row[2].lower() for row in filtered_rows[1:])
     assert all("science" in row[3].lower() for row in filtered_rows[1:])
+
+
+def test_keyword_search_across_text_and_author(client):
+    res = client.get("/api/quotes?q=imagination")
+    assert res.status_code == 200
+    data = res.get_json()
+    assert data["count"] >= 2
+    assert all(
+        "imagination" in q["text"].lower() or "imagination" in q["author"].lower()
+        for q in data["quotes"]
+    )
+
+    random_res = client.get("/api/quotes/random?q=imagination&category=science")
+    assert random_res.status_code == 200
+    quote = random_res.get_json()
+    assert "imagination" in quote["text"].lower()
+    assert "Science" in quote["categories"]
+
+    csv_res = client.get("/api/quotes/export.csv?q=imagination")
+    assert csv_res.status_code == 200
+    rows = list(csv.reader(io.StringIO(csv_res.get_data(as_text=True))))
+    assert len(rows) == data["count"] + 1

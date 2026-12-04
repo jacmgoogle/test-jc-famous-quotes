@@ -4,14 +4,37 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Famous Quotes</title>
+  <script>
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem("theme"); } catch (e) {}
+      var preferred = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.dataset.theme = saved || preferred;
+    })();
+  </script>
   <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
 </head>
 <body>
   <div class="page">
     <header class="header">
-      <div class="header-title-row">
-        <h1>Famous Quotes</h1>
-        <span class="total-badge" id="total-badge">{{ total_quotes }} quotes</span>
+      <div class="header-top">
+        <div class="header-title-row">
+          <h1>Famous Quotes</h1>
+          <span class="total-badge" id="total-badge">{{ total_quotes }} quotes</span>
+        </div>
+        <button
+          type="button"
+          class="theme-toggle"
+          id="theme-toggle"
+          role="switch"
+          aria-checked="false"
+          aria-label="Toggle dark mode"
+        >
+          <span class="theme-toggle-label" id="theme-toggle-label">Dark mode</span>
+          <span class="theme-toggle-track" aria-hidden="true">
+            <span class="theme-toggle-thumb"></span>
+          </span>
+        </button>
       </div>
       <p class="subtitle">Discover timeless wisdom—draw a random quote or search by author and category.</p>
     </header>
@@ -33,13 +56,13 @@
 
       <section class="controls" aria-label="Search and filter quotes">
         <div class="search-row">
-          <label for="author-input" class="field-label">Search by author</label>
+          <label for="author-input" class="field-label">Search by author or keyword</label>
           <div class="input-group">
             <input
               type="search"
               id="author-input"
               list="author-list"
-              placeholder="e.g. Albert Einstein, Maya Angelou, Aristotle…"
+              placeholder="e.g. Albert Einstein, imagination, courage…"
               autocomplete="off"
             />
             <datalist id="author-list"></datalist>

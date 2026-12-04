@@ -24,14 +24,21 @@ def filter_quotes(
     quotes: list[dict[str, Any]],
     author: str = "",
     category: str = "",
+    query: str = "",
 ) -> list[dict[str, Any]]:
-    """Filter quotes by author substring and/or exact category (case-insensitive)."""
+    """Filter quotes by author substring, general keyword (author or text), and/or category."""
     author_query = author.strip().lower()
     category_query = category.strip().lower()
+    keyword_query = query.strip().lower()
 
     results: list[dict[str, Any]] = []
     for quote in quotes:
         if author_query and author_query not in quote["author"].lower():
+            continue
+        if keyword_query and (
+            keyword_query not in quote["author"].lower()
+            and keyword_query not in quote["text"].lower()
+        ):
             continue
         if category_query and not any(
             cat.lower() == category_query for cat in quote["categories"]
@@ -46,9 +53,12 @@ def get_random_quote(
     author: str = "",
     category: str = "",
     exclude_id: int | None = None,
+    query: str = "",
 ) -> dict[str, Any] | None:
     """Return a random matching quote, avoiding exclude_id when alternatives exist."""
-    candidates = filter_quotes(quotes, author=author, category=category)
+    candidates = filter_quotes(
+        quotes, author=author, category=category, query=query
+    )
     if not candidates:
         return None
     if exclude_id is not None and len(candidates) > 1:
