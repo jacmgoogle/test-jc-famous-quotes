@@ -8,7 +8,8 @@ A lightweight web application built with **Python Flask**, **HTML**, **CSS**, an
 - **Author Search**: Live, case-insensitive substring search with `<datalist>` autocomplete across 59 authors.
 - **Category Filtering**: Interactive category chips across 10 curated categories (`Courage`, `Creativity`, `Happiness`, `Inspiration`, `Leadership`, `Life`, `Perseverance`, `Science`, `Success`, `Wisdom`).
 - **Combined Filtering**: Combine author search and category filters to narrow both the random quote pool and the matching results list.
-- **Browse & Copy**: Browse all matching quotes (or toggle all 100 quotes), click any quote card to feature it, and copy formatted quotes to the clipboard.
+- **Copy to Clipboard**: Copy button on the featured quote and every individual quote card.
+- **Export to CSV**: Export all 100 quotes—or the currently filtered subset—as a downloadable CSV file.
 
 ## Project Structure
 
@@ -57,6 +58,7 @@ Open `http://127.0.0.1:5000` in your browser.
 | `/api/meta` | `GET` | — | Returns total quote count, sorted categories with counts, and sorted authors with counts |
 | `/api/quotes/random` | `GET` | `author`, `category`, `exclude_id` | Returns a single random matching quote (`404` if none match) |
 | `/api/quotes` | `GET` | `author`, `category` | Returns `{ "count": N, "quotes": [...] }` matching the filters |
+| `/api/quotes/export.csv` | `GET` | `author`, `category` | Downloads matching quotes (or all 100 unfiltered) as a CSV file |
 
 ## Running Tests
 

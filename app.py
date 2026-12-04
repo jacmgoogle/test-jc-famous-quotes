@@ -2,10 +2,12 @@
 
 from __future__ import annotations
 
+import csv
+import io
 from pathlib import Path
 from typing import Any
 
-from flask import Flask, jsonify, render_template, request
+from flask import Flask, Response, jsonify, render_template, request
 
 from quotes_store import (
     DEFAULT_DATA_PATH,
@@ -59,6 +61,33 @@ def create_app(data_path: Path = DEFAULT_DATA_PATH) -> Flask:
         category = request.args.get("category", "")
         matches = filter_quotes(quotes, author=author, category=category)
         return jsonify({"count": len(matches), "quotes": matches})
+
+    @app.get("/api/quotes/export.csv")
+    def api_export_csv():
+        author = request.args.get("author", "")
+        category = request.args.get("category", "")
+        matches = filter_quotes(quotes, author=author, category=category)
+
+        buffer = io.StringIO()
+        writer = csv.writer(buffer)
+        writer.writerow(["id", "text", "author", "categories"])
+        for quote in matches:
+            writer.writerow(
+                [
+                    quote["id"],
+                    quote["text"],
+                    quote["author"],
+                    ", ".join(quote["categories"]),
+                ]
+            )
+
+        return Response(
+            buffer.getvalue(),
+            mimetype="text/csv; charset=utf-8",
+            headers={
+                "Content-Disposition": 'attachment; filename="famous-quotes.csv"'
+            },
+        )
 
     return app
 

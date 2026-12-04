@@ -198,6 +198,16 @@ body {
   background: var(--surface-muted);
 }
 
+.btn-secondary:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.btn-sm {
+  font-size: 0.84rem;
+  padding: 0.45rem 0.85rem;
+}
+
 .btn-ghost {
   background: transparent;
   color: var(--accent);
@@ -296,8 +306,16 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
   gap: 0.75rem;
   margin-bottom: 0.9rem;
+}
+
+.results-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
 }
 
 .results-header h2 {
@@ -382,6 +400,33 @@ body {
   border-radius: 999px;
   background: var(--surface-muted);
   color: var(--text-muted);
+}
+
+.result-actions {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--border);
+}
+
+.card-copy-btn {
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.3rem 0.65rem;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--accent);
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.card-copy-btn:hover,
+.card-copy-btn:focus-visible {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  outline: none;
 }
 
 @media (max-width: 600px) {

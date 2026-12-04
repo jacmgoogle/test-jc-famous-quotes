@@ -26,7 +26,7 @@
         </div>
         <div class="quote-actions">
           <button type="button" class="btn btn-primary" id="random-btn">New Random Quote</button>
-          <button type="button" class="btn btn-secondary" id="copy-btn">Copy</button>
+          <button type="button" class="btn btn-secondary" id="copy-btn">Copy to Clipboard</button>
           <span class="filter-status" id="filter-status"></span>
         </div>
       </section>
@@ -56,7 +56,10 @@
       <section class="results-section" aria-label="Matching quotes">
         <div class="results-header">
           <h2 id="results-heading">Browse Quotes</h2>
-          <button type="button" class="btn btn-ghost" id="toggle-all-btn">Show all {{ total_quotes }} quotes</button>
+          <div class="results-actions">
+            <button type="button" class="btn btn-secondary btn-sm" id="export-csv-btn">Export to CSV</button>
+            <button type="button" class="btn btn-ghost" id="toggle-all-btn">Show all {{ total_quotes }} quotes</button>
+          </div>
         </div>
         <p class="empty-state" id="empty-state" hidden>
           No quotes matched your search. Try a different author name or clear the active filters.

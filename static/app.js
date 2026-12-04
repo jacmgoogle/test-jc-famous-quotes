@@ -24,6 +24,7 @@
     clearBtn: document.getElementById("clear-btn"),
     categoryChips: document.getElementById("category-chips"),
     resultsHeading: document.getElementById("results-heading"),
+    exportCsvBtn: document.getElementById("export-csv-btn"),
     toggleAllBtn: document.getElementById("toggle-all-btn"),
     emptyState: document.getElementById("empty-state"),
     resultsGrid: document.getElementById("results-grid"),
@@ -151,6 +152,7 @@
     const active = hasActiveFilters();
     els.clearBtn.hidden = !active;
     els.resultsGrid.textContent = "";
+    els.exportCsvBtn.disabled = state.matchingQuotes.length === 0;
 
     const shouldRenderList = active || state.showAllUnfiltered;
     els.toggleAllBtn.hidden = active;
@@ -182,9 +184,9 @@
     const fragment = document.createDocumentFragment();
 
     state.matchingQuotes.forEach((quote) => {
-      const card = document.createElement("button");
-      card.type = "button";
+      const card = document.createElement("article");
       card.className = "result-card";
+      card.tabIndex = 0;
       card.dataset.quoteId = String(quote.id);
 
       const textEl = document.createElement("p");
@@ -207,14 +209,36 @@
         tagsEl.appendChild(tag);
       });
 
+      const actionsEl = document.createElement("div");
+      actionsEl.className = "result-actions";
+
+      const copyBtn = document.createElement("button");
+      copyBtn.type = "button";
+      copyBtn.className = "card-copy-btn";
+      copyBtn.textContent = "Copy to Clipboard";
+      copyBtn.addEventListener("click", (event) => {
+        event.stopPropagation();
+        copyQuoteToClipboard(quote, copyBtn);
+      });
+
+      actionsEl.appendChild(copyBtn);
       footer.appendChild(authorEl);
       footer.appendChild(tagsEl);
       card.appendChild(textEl);
       card.appendChild(footer);
+      card.appendChild(actionsEl);
 
-      card.addEventListener("click", () => {
+      const selectCard = () => {
         renderFeaturedQuote(quote);
         els.quoteCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      };
+
+      card.addEventListener("click", selectCard);
+      card.addEventListener("keydown", (event) => {
+        if (event.target === card && (event.key === "Enter" || event.key === " ")) {
+          event.preventDefault();
+          selectCard();
+        }
       });
 
       fragment.appendChild(card);
@@ -292,24 +316,55 @@
     applyFilters();
   }
 
-  async function copyCurrentQuote() {
-    if (!state.currentQuote) return;
-    const formatted = `"${state.currentQuote.text}" — ${state.currentQuote.author}`;
+  async function copyQuoteToClipboard(quote, buttonEl) {
+    if (!quote) return;
+    const formatted = `"${quote.text}" — ${quote.author}`;
     try {
-      await navigator.clipboard.writeText(formatted);
-      const original = els.copyBtn.textContent;
-      els.copyBtn.textContent = "Copied!";
-      setTimeout(() => {
-        els.copyBtn.textContent = original;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(formatted);
+      } else {
+        const helper = document.createElement("textarea");
+        helper.value = formatted;
+        helper.setAttribute("readonly", "");
+        helper.style.position = "fixed";
+        helper.style.opacity = "0";
+        document.body.appendChild(helper);
+        helper.select();
+        document.execCommand("copy");
+        document.body.removeChild(helper);
+      }
+      const original = buttonEl.dataset.originalLabel || buttonEl.textContent;
+      buttonEl.dataset.originalLabel = original;
+      buttonEl.textContent = "Copied!";
+      clearTimeout(Number(buttonEl.dataset.copyTimer));
+      const timerId = setTimeout(() => {
+        buttonEl.textContent = original;
       }, 1400);
+      buttonEl.dataset.copyTimer = String(timerId);
     } catch (err) {
       console.error("Clipboard copy failed:", err);
     }
   }
 
+  function exportQuotesToCsv() {
+    if (state.matchingQuotes.length === 0) return;
+    const params = buildFilterParams();
+    const query = params.toString();
+    const url = query ? `/api/quotes/export.csv?${query}` : "/api/quotes/export.csv";
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "famous-quotes.csv";
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  }
+
   function bindEvents() {
     els.randomBtn.addEventListener("click", fetchRandomQuote);
-    els.copyBtn.addEventListener("click", copyCurrentQuote);
+    els.copyBtn.addEventListener("click", () =>
+      copyQuoteToClipboard(state.currentQuote, els.copyBtn)
+    );
+    els.exportCsvBtn.addEventListener("click", exportQuotesToCsv);
     els.clearBtn.addEventListener("click", clearFilters);
 
     els.toggleAllBtn.addEventListener("click", () => {

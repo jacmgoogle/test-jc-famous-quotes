@@ -2,6 +2,9 @@
 
 from __future__ import annotations
 
+import csv
+import io
+
 import pytest
 
 from app import create_app
@@ -38,6 +41,8 @@ def test_index_route_returns_html(client):
     html = res.get_data(as_text=True)
     assert "Famous Quotes" in html
     assert "100 quotes" in html
+    assert "Copy to Clipboard" in html
+    assert "Export to CSV" in html
     assert "/static/app.js" in html
     assert "/static/styles.css" in html
 
@@ -110,3 +115,22 @@ def test_quotes_search_by_author_and_category(client):
         "einstein" in q["author"].lower() and "Science" in q["categories"]
         for q in combined_data["quotes"]
     )
+
+
+def test_export_csv_unfiltered_and_filtered(client):
+    res = client.get("/api/quotes/export.csv")
+    assert res.status_code == 200
+    assert res.mimetype == "text/csv"
+    assert "famous-quotes.csv" in res.headers.get("Content-Disposition", "")
+
+    rows = list(csv.reader(io.StringIO(res.get_data(as_text=True))))
+    assert rows[0] == ["id", "text", "author", "categories"]
+    assert len(rows) == 101  # header + 100 quotes
+
+    filtered_res = client.get("/api/quotes/export.csv?author=einstein&category=science")
+    assert filtered_res.status_code == 200
+    filtered_rows = list(csv.reader(io.StringIO(filtered_res.get_data(as_text=True))))
+    assert filtered_rows[0] == ["id", "text", "author", "categories"]
+    assert len(filtered_rows) >= 3  # header + at least 2 Einstein science quotes
+    assert all("einstein" in row[2].lower() for row in filtered_rows[1:])
+    assert all("science" in row[3].lower() for row in filtered_rows[1:])
