@@ -1,0 +1,602 @@
+[
+  {
+    "id": 1,
+    "text": "The only way to do great work is to love what you do.",
+    "author": "Steve Jobs",
+    "categories": ["Success", "Inspiration"]
+  },
+  {
+    "id": 2,
+    "text": "In the middle of difficulty lies opportunity.",
+    "author": "Albert Einstein",
+    "categories": ["Perseverance", "Wisdom"]
+  },
+  {
+    "id": 3,
+    "text": "Imagination is more important than knowledge. Knowledge is limited. Imagination encircles the world.",
+    "author": "Albert Einstein",
+    "categories": ["Creativity", "Science"]
+  },
+  {
+    "id": 4,
+    "text": "Life is what happens when you're busy making other plans.",
+    "author": "John Lennon",
+    "categories": ["Life", "Wisdom"]
+  },
+  {
+    "id": 5,
+    "text": "The future belongs to those who believe in the beauty of their dreams.",
+    "author": "Eleanor Roosevelt",
+    "categories": ["Inspiration", "Courage"]
+  },
+  {
+    "id": 6,
+    "text": "It is during our darkest moments that we must focus to see the light.",
+    "author": "Aristotle",
+    "categories": ["Perseverance", "Wisdom"]
+  },
+  {
+    "id": 7,
+    "text": "Be yourself; everyone else is already taken.",
+    "author": "Oscar Wilde",
+    "categories": ["Life", "Creativity"]
+  },
+  {
+    "id": 8,
+    "text": "Success is not final, failure is not fatal: it is the courage to continue that counts.",
+    "author": "Winston Churchill",
+    "categories": ["Success", "Courage", "Perseverance"]
+  },
+  {
+    "id": 9,
+    "text": "The only thing we have to fear is fear itself.",
+    "author": "Franklin D. Roosevelt",
+    "categories": ["Courage", "Leadership"]
+  },
+  {
+    "id": 10,
+    "text": "You must be the change you wish to see in the world.",
+    "author": "Mahatma Gandhi",
+    "categories": ["Leadership", "Inspiration"]
+  },
+  {
+    "id": 11,
+    "text": "Nothing in life is to be feared, it is only to be understood. Now is the time to understand more, so that we may fear less.",
+    "author": "Marie Curie",
+    "categories": ["Science", "Courage", "Wisdom"]
+  },
+  {
+    "id": 12,
+    "text": "I have not failed. I've just found 10,000 ways that won't work.",
+    "author": "Thomas A. Edison",
+    "categories": ["Perseverance", "Science", "Success"]
+  },
+  {
+    "id": 13,
+    "text": "The unexamined life is not worth living.",
+    "author": "Socrates",
+    "categories": ["Wisdom", "Life"]
+  },
+  {
+    "id": 14,
+    "text": "To be, or not to be, that is the question.",
+    "author": "William Shakespeare",
+    "categories": ["Life", "Wisdom"]
+  },
+  {
+    "id": 15,
+    "text": "That which does not kill us makes us stronger.",
+    "author": "Friedrich Nietzsche",
+    "categories": ["Perseverance", "Courage"]
+  },
+  {
+    "id": 16,
+    "text": "The journey of a thousand miles begins with one step.",
+    "author": "Lao Tzu",
+    "categories": ["Wisdom", "Inspiration", "Perseverance"]
+  },
+  {
+    "id": 17,
+    "text": "Happiness depends upon ourselves.",
+    "author": "Aristotle",
+    "categories": ["Happiness", "Wisdom"]
+  },
+  {
+    "id": 18,
+    "text": "Do what you can, with what you have, where you are.",
+    "author": "Theodore Roosevelt",
+    "categories": ["Courage", "Leadership", "Inspiration"]
+  },
+  {
+    "id": 19,
+    "text": "It always seems impossible until it's done.",
+    "author": "Nelson Mandela",
+    "categories": ["Perseverance", "Inspiration", "Leadership"]
+  },
+  {
+    "id": 20,
+    "text": "The greatest glory in living lies not in never falling, but in rising every time we fall.",
+    "author": "Nelson Mandela",
+    "categories": ["Perseverance", "Life", "Courage"]
+  },
+  {
+    "id": 21,
+    "text": "Whether you think you can, or you think you can't—you're right.",
+    "author": "Henry Ford",
+    "categories": ["Success", "Inspiration"]
+  },
+  {
+    "id": 22,
+    "text": "The best time to plant a tree was 20 years ago. The second best time is now.",
+    "author": "Chinese Proverb",
+    "categories": ["Wisdom", "Inspiration"]
+  },
+  {
+    "id": 23,
+    "text": "An investment in knowledge pays the best interest.",
+    "author": "Benjamin Franklin",
+    "categories": ["Wisdom", "Success"]
+  },
+  {
+    "id": 24,
+    "text": "Tell me and I forget. Teach me and I remember. Involve me and I learn.",
+    "author": "Benjamin Franklin",
+    "categories": ["Wisdom", "Leadership"]
+  },
+  {
+    "id": 25,
+    "text": "If you look at what you have in life, you'll always have more.",
+    "author": "Oprah Winfrey",
+    "categories": ["Happiness", "Life"]
+  },
+  {
+    "id": 26,
+    "text": "Darkness cannot drive out darkness: only light can do that. Hate cannot drive out hate: only love can do that.",
+    "author": "Martin Luther King Jr.",
+    "categories": ["Leadership", "Courage", "Wisdom"]
+  },
+  {
+    "id": 27,
+    "text": "Injustice anywhere is a threat to justice everywhere.",
+    "author": "Martin Luther King Jr.",
+    "categories": ["Leadership", "Courage"]
+  },
+  {
+    "id": 28,
+    "text": "The secret of getting ahead is getting started.",
+    "author": "Mark Twain",
+    "categories": ["Success", "Inspiration"]
+  },
+  {
+    "id": 29,
+    "text": "The two most important days in your life are the day you are born and the day you find out why.",
+    "author": "Mark Twain",
+    "categories": ["Life", "Wisdom"]
+  },
+  {
+    "id": 30,
+    "text": "Everything you've ever wanted is on the other side of fear.",
+    "author": "George Addair",
+    "categories": ["Courage", "Inspiration"]
+  },
+  {
+    "id": 31,
+    "text": "Somewhere, something incredible is waiting to be known.",
+    "author": "Carl Sagan",
+    "categories": ["Science", "Inspiration", "Creativity"]
+  },
+  {
+    "id": 32,
+    "text": "We are made of star-stuff.",
+    "author": "Carl Sagan",
+    "categories": ["Science", "Life"]
+  },
+  {
+    "id": 33,
+    "text": "If I have seen further it is by standing on the shoulders of Giants.",
+    "author": "Isaac Newton",
+    "categories": ["Science", "Wisdom"]
+  },
+  {
+    "id": 34,
+    "text": "The first principle is that you must not fool yourself—and you are the easiest person to fool.",
+    "author": "Richard P. Feynman",
+    "categories": ["Science", "Wisdom"]
+  },
+  {
+    "id": 35,
+    "text": "Simplicity is the ultimate sophistication.",
+    "author": "Leonardo da Vinci",
+    "categories": ["Creativity", "Wisdom"]
+  },
+  {
+    "id": 36,
+    "text": "Learning never exhausts the mind.",
+    "author": "Leonardo da Vinci",
+    "categories": ["Wisdom", "Creativity"]
+  },
+  {
+    "id": 37,
+    "text": "Every child is an artist. The problem is how to remain an artist once we grow up.",
+    "author": "Pablo Picasso",
+    "categories": ["Creativity", "Life"]
+  },
+  {
+    "id": 38,
+    "text": "Creativity takes courage.",
+    "author": "Henri Matisse",
+    "categories": ["Creativity", "Courage"]
+  },
+  {
+    "id": 39,
+    "text": "You can't use up creativity. The more you use, the more you have.",
+    "author": "Maya Angelou",
+    "categories": ["Creativity", "Inspiration"]
+  },
+  {
+    "id": 40,
+    "text": "I've learned that people will forget what you said, people will forget what you did, but people will never forget how you made them feel.",
+    "author": "Maya Angelou",
+    "categories": ["Wisdom", "Life", "Leadership"]
+  },
+  {
+    "id": 41,
+    "text": "If you don't like something, change it. If you can't change it, change your attitude.",
+    "author": "Maya Angelou",
+    "categories": ["Life", "Happiness"]
+  },
+  {
+    "id": 42,
+    "text": "We may encounter many defeats but we must not be defeated.",
+    "author": "Maya Angelou",
+    "categories": ["Perseverance", "Courage"]
+  },
+  {
+    "id": 43,
+    "text": "Happiness is not something ready made. It comes from your own actions.",
+    "author": "Dalai Lama",
+    "categories": ["Happiness", "Wisdom"]
+  },
+  {
+    "id": 44,
+    "text": "The purpose of our lives is to be happy.",
+    "author": "Dalai Lama",
+    "categories": ["Happiness", "Life"]
+  },
+  {
+    "id": 45,
+    "text": "Very little is needed to make a happy life; it is all within yourself, in your way of thinking.",
+    "author": "Marcus Aurelius",
+    "categories": ["Happiness", "Wisdom", "Life"]
+  },
+  {
+    "id": 46,
+    "text": "You have power over your mind—not outside events. Realize this, and you will find strength.",
+    "author": "Marcus Aurelius",
+    "categories": ["Wisdom", "Courage"]
+  },
+  {
+    "id": 47,
+    "text": "We suffer more often in imagination than in reality.",
+    "author": "Seneca",
+    "categories": ["Wisdom", "Life"]
+  },
+  {
+    "id": 48,
+    "text": "Luck is what happens when preparation meets opportunity.",
+    "author": "Seneca",
+    "categories": ["Success", "Wisdom"]
+  },
+  {
+    "id": 49,
+    "text": "It is not the strongest of the species that survives, nor the most intelligent, but the one most responsive to change.",
+    "author": "Charles Darwin",
+    "categories": ["Science", "Perseverance"]
+  },
+  {
+    "id": 50,
+    "text": "Intelligence is the ability to adapt to change.",
+    "author": "Stephen Hawking",
+    "categories": ["Science", "Wisdom"]
+  },
+  {
+    "id": 51,
+    "text": "Look up at the stars and not down at your feet. Try to make sense of what you see, and wonder about what makes the universe exist.",
+    "author": "Stephen Hawking",
+    "categories": ["Science", "Inspiration"]
+  },
+  {
+    "id": 52,
+    "text": "The most dangerous phrase in the language is, 'We've always done it this way.'",
+    "author": "Grace Hopper",
+    "categories": ["Leadership", "Science", "Creativity"]
+  },
+  {
+    "id": 53,
+    "text": "A ship in port is safe, but that's not what ships are built for.",
+    "author": "Grace Hopper",
+    "categories": ["Courage", "Leadership"]
+  },
+  {
+    "id": 54,
+    "text": "We can only see a short distance ahead, but we can see plenty there that needs to be done.",
+    "author": "Alan Turing",
+    "categories": ["Science", "Perseverance"]
+  },
+  {
+    "id": 55,
+    "text": "Science and everyday life cannot and should not be separated.",
+    "author": "Rosalind Franklin",
+    "categories": ["Science", "Life"]
+  },
+  {
+    "id": 56,
+    "text": "The best way to predict the future is to invent it.",
+    "author": "Alan Kay",
+    "categories": ["Creativity", "Success", "Science"]
+  },
+  {
+    "id": 57,
+    "text": "Stay hungry, stay foolish.",
+    "author": "Steve Jobs",
+    "categories": ["Inspiration", "Creativity"]
+  },
+  {
+    "id": 58,
+    "text": "Innovation distinguishes between a leader and a follower.",
+    "author": "Steve Jobs",
+    "categories": ["Leadership", "Creativity", "Success"]
+  },
+  {
+    "id": 59,
+    "text": "A leader is best when people barely know he exists, when his work is done, his aim fulfilled, they will say: we did it ourselves.",
+    "author": "Lao Tzu",
+    "categories": ["Leadership", "Wisdom"]
+  },
+  {
+    "id": 60,
+    "text": "Before you are a leader, success is all about growing yourself. When you become a leader, success is all about growing others.",
+    "author": "Jack Welch",
+    "categories": ["Leadership", "Success"]
+  },
+  {
+    "id": 61,
+    "text": "The function of leadership is to produce more leaders, not more followers.",
+    "author": "Ralph Nader",
+    "categories": ["Leadership"]
+  },
+  {
+    "id": 62,
+    "text": "Leadership is the capacity to translate vision into reality.",
+    "author": "Warren Bennis",
+    "categories": ["Leadership", "Success"]
+  },
+  {
+    "id": 63,
+    "text": "No one can make you feel inferior without your consent.",
+    "author": "Eleanor Roosevelt",
+    "categories": ["Courage", "Wisdom"]
+  },
+  {
+    "id": 64,
+    "text": "Do one thing every day that scares you.",
+    "author": "Eleanor Roosevelt",
+    "categories": ["Courage", "Inspiration"]
+  },
+  {
+    "id": 65,
+    "text": "It does not matter how slowly you go as long as you do not stop.",
+    "author": "Confucius",
+    "categories": ["Perseverance", "Wisdom"]
+  },
+  {
+    "id": 66,
+    "text": "Our greatest glory is not in never falling, but in rising every time we fall.",
+    "author": "Confucius",
+    "categories": ["Perseverance", "Wisdom"]
+  },
+  {
+    "id": 67,
+    "text": "Real knowledge is to know the extent of one's ignorance.",
+    "author": "Confucius",
+    "categories": ["Wisdom"]
+  },
+  {
+    "id": 68,
+    "text": "Not all those who wander are lost.",
+    "author": "J.R.R. Tolkien",
+    "categories": ["Life", "Inspiration"]
+  },
+  {
+    "id": 69,
+    "text": "All we have to decide is what to do with the time that is given us.",
+    "author": "J.R.R. Tolkien",
+    "categories": ["Life", "Wisdom"]
+  },
+  {
+    "id": 70,
+    "text": "It is our choices that show what we truly are, far more than our abilities.",
+    "author": "J.K. Rowling",
+    "categories": ["Life", "Wisdom"]
+  },
+  {
+    "id": 71,
+    "text": "You miss 100% of the shots you don't take.",
+    "author": "Wayne Gretzky",
+    "categories": ["Success", "Courage"]
+  },
+  {
+    "id": 72,
+    "text": "I can accept failure, everyone fails at something. But I can't accept not trying.",
+    "author": "Michael Jordan",
+    "categories": ["Perseverance", "Success"]
+  },
+  {
+    "id": 73,
+    "text": "Hardships often prepare ordinary people for an extraordinary destiny.",
+    "author": "C.S. Lewis",
+    "categories": ["Perseverance", "Inspiration"]
+  },
+  {
+    "id": 74,
+    "text": "You are never too old to set another goal or to dream a new dream.",
+    "author": "C.S. Lewis",
+    "categories": ["Inspiration", "Life"]
+  },
+  {
+    "id": 75,
+    "text": "The only limit to our realization of tomorrow will be our doubts of today.",
+    "author": "Franklin D. Roosevelt",
+    "categories": ["Inspiration", "Courage"]
+  },
+  {
+    "id": 76,
+    "text": "Success usually comes to those who are too busy to be looking for it.",
+    "author": "Henry David Thoreau",
+    "categories": ["Success", "Wisdom"]
+  },
+  {
+    "id": 77,
+    "text": "Go confidently in the direction of your dreams. Live the life you have imagined.",
+    "author": "Henry David Thoreau",
+    "categories": ["Inspiration", "Life", "Courage"]
+  },
+  {
+    "id": 78,
+    "text": "To be yourself in a world that is constantly trying to make you something else is the greatest accomplishment.",
+    "author": "Ralph Waldo Emerson",
+    "categories": ["Life", "Courage", "Success"]
+  },
+  {
+    "id": 79,
+    "text": "Do not go where the path may lead, go instead where there is no path and leave a trail.",
+    "author": "Ralph Waldo Emerson",
+    "categories": ["Leadership", "Creativity", "Inspiration"]
+  },
+  {
+    "id": 80,
+    "text": "For every minute you are angry you lose sixty seconds of happiness.",
+    "author": "Ralph Waldo Emerson",
+    "categories": ["Happiness", "Wisdom"]
+  },
+  {
+    "id": 81,
+    "text": "The best and most beautiful things in the world cannot be seen or even touched—they must be felt with the heart.",
+    "author": "Helen Keller",
+    "categories": ["Happiness", "Life"]
+  },
+  {
+    "id": 82,
+    "text": "Alone we can do so little; together we can do so much.",
+    "author": "Helen Keller",
+    "categories": ["Leadership", "Inspiration"]
+  },
+  {
+    "id": 83,
+    "text": "Life is either a daring adventure or nothing at all.",
+    "author": "Helen Keller",
+    "categories": ["Courage", "Life"]
+  },
+  {
+    "id": 84,
+    "text": "Turn your wounds into wisdom.",
+    "author": "Oprah Winfrey",
+    "categories": ["Wisdom", "Perseverance"]
+  },
+  {
+    "id": 85,
+    "text": "The biggest adventure you can take is to live the life of your dreams.",
+    "author": "Oprah Winfrey",
+    "categories": ["Inspiration", "Life"]
+  },
+  {
+    "id": 86,
+    "text": "Act as if what you do makes a difference. It does.",
+    "author": "William James",
+    "categories": ["Inspiration", "Leadership"]
+  },
+  {
+    "id": 87,
+    "text": "The greatest discovery of my generation is that a human being can alter his life by altering his attitudes.",
+    "author": "William James",
+    "categories": ["Life", "Happiness"]
+  },
+  {
+    "id": 88,
+    "text": "In three words I can sum up everything I've learned about life: it goes on.",
+    "author": "Robert Frost",
+    "categories": ["Life", "Wisdom"]
+  },
+  {
+    "id": 89,
+    "text": "Two roads diverged in a wood, and I—I took the one less traveled by, and that has made all the difference.",
+    "author": "Robert Frost",
+    "categories": ["Life", "Courage"]
+  },
+  {
+    "id": 90,
+    "text": "What lies behind us and what lies before us are tiny matters compared to what lies within us.",
+    "author": "Ralph Waldo Emerson",
+    "categories": ["Courage", "Inspiration"]
+  },
+  {
+    "id": 91,
+    "text": "Don't judge each day by the harvest you reap but by the seeds that you plant.",
+    "author": "Robert Louis Stevenson",
+    "categories": ["Perseverance", "Wisdom"]
+  },
+  {
+    "id": 92,
+    "text": "Keep your face always toward the sunshine—and shadows will fall behind you.",
+    "author": "Walt Whitman",
+    "categories": ["Happiness", "Inspiration"]
+  },
+  {
+    "id": 93,
+    "text": "The mind is everything. What you think you become.",
+    "author": "Buddha",
+    "categories": ["Wisdom", "Life"]
+  },
+  {
+    "id": 94,
+    "text": "There is no path to happiness: happiness is the path.",
+    "author": "Buddha",
+    "categories": ["Happiness", "Wisdom"]
+  },
+  {
+    "id": 95,
+    "text": "Start where you are. Use what you have. Do what you can.",
+    "author": "Arthur Ashe",
+    "categories": ["Perseverance", "Success"]
+  },
+  {
+    "id": 96,
+    "text": "Well done is better than well said.",
+    "author": "Benjamin Franklin",
+    "categories": ["Success", "Leadership"]
+  },
+  {
+    "id": 97,
+    "text": "Logic will get you from A to B. Imagination will take you everywhere.",
+    "author": "Albert Einstein",
+    "categories": ["Creativity", "Science"]
+  },
+  {
+    "id": 98,
+    "text": "Try not to become a man of success, but rather try to become a man of value.",
+    "author": "Albert Einstein",
+    "categories": ["Success", "Wisdom"]
+  },
+  {
+    "id": 99,
+    "text": "The way to get started is to quit talking and begin doing.",
+    "author": "Walt Disney",
+    "categories": ["Success", "Creativity", "Inspiration"]
+  },
+  {
+    "id": 100,
+    "text": "All our dreams can come true, if we have the courage to pursue them.",
+    "author": "Walt Disney",
+    "categories": ["Courage", "Inspiration", "Success"]
+  }
+]
